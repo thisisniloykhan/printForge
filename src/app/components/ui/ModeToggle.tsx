@@ -1,85 +1,73 @@
 "use client";
 
 import * as React from "react";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { motion } from "framer-motion";
 
 import { Button } from "@/app/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/app/components/ui/dropdown-menu";
+import { AnimatedSunMoonIcon } from "@/app/components/ui/morph-icons";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/app/components/ui/tooltip";
 
-type ModeToggleProps = {
-  anchor?: React.RefObject<HTMLElement | null>;
-};
+export function ModeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
 
-export function ModeToggle({ anchor }: ModeToggleProps) {
-  const { setTheme } = useTheme();
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = resolvedTheme === "dark";
+
+  const handleToggle = () => {
+    setTheme(isDark ? "light" : "dark");
+  };
 
   return (
-    <DropdownMenu modal={false}>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className=" rounded bg-transparent shadow-[0_3px_6px_-2px_rgba(0,0,0,0.2)] dark:shadow-[0_3px_6px_-2px_rgba(255,255,255,0.12)] transition-all duration-200 hover:bg-accent/50 hover:text-orange-accent hover:scale-[1.03] active:translate-y-0.5"
-                >
-                  <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleToggle}
+            aria-label="Toggle theme"
+            className="rounded bg-transparent shadow-[0_3px_6px_-2px_rgba(0,0,0,0.2)] dark:shadow-[0_3px_6px_-2px_rgba(255,255,255,0.12)] transition-all duration-200 hover:bg-accent/50 hover:text-orange-accent hover:scale-[1.03] active:translate-y-0.5"
+          >
+            {mounted ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5, rotate: -25 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{
+                  duration: 1.1,
+                  ease: [0.16, 1, 0.3, 1], // Extended fluid curve matching app transitions
+                }}
+                className="flex items-center justify-center"
+              >
+                <AnimatedSunMoonIcon
+                  isActive={isDark}
+                  aria-hidden="true"
+                  size={19}
+                />
+              </motion.div>
+            ) : (
+              <span className="inline-block w-4.75 h-4.75" />
+            )}
+            <span className="sr-only">Toggle theme</span>
+          </Button>
+        }
+      />
 
-                  <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-
-                  <span className="sr-only">Toggle theme</span>
-                </Button>
-              }
-            />
-          }
-        />
-
-        <TooltipContent className="font-semibold bg-foreground text-background [&>svg]:fill-foreground">
-          Theme
-        </TooltipContent>
-      </Tooltip>
-
-      <DropdownMenuContent
-        anchor={anchor}
-        align="end"
-        side="bottom"
-        sideOffset={4}
-        className="w-32 font-semibold uppercase"
-      >
-        <DropdownMenuItem
-          onClick={() => setTheme("light")}
-          className="border-b hover:text-orange-accent"
-        >
-          Light
-        </DropdownMenuItem>
-
-        <DropdownMenuItem
-          onClick={() => setTheme("dark")}
-          className="border-b hover:text-orange-accent"
-        >
-          Dark
-        </DropdownMenuItem>
-
-        <DropdownMenuItem
-          onClick={() => setTheme("system")}
-          className="border-b hover:text-orange-accent"
-        >
-          System
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      <TooltipContent className="font-semibold bg-foreground text-background [&>svg]:fill-foreground">
+        {mounted
+          ? isDark
+            ? "Switch to Light Mode"
+            : "Switch to Dark Mode"
+          : "Toggle theme"}
+      </TooltipContent>
+    </Tooltip>
   );
 }

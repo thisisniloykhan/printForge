@@ -4,11 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { type JSX, useEffect, useRef, useState } from "react";
-import { FaAlignJustify } from "react-icons/fa6";
 import { Box, Info } from "lucide-react";
 
 import { Button } from "./ui/button";
 import { ModeToggle } from "./ui/ModeToggle";
+import { AnimatedMenuIcon } from "@/app/components/ui/morph-icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -161,7 +161,11 @@ export default function Nav(): JSX.Element {
                         aria-label="Toggle navigation menu"
                         className="rounded bg-transparent shadow-[0_3px_6px_-2px_rgba(0,0,0,0.2)] dark:shadow-[0_3px_6px_-2px_rgba(255,255,255,0.12)] transition-all duration-200 hover:bg-accent/50 hover:hover:text-orange-accent hover:scale-[1.03] active:translate-y-0.5"
                       >
-                        <FaAlignJustify />
+                        <AnimatedMenuIcon
+                          isActive={isMenuOpen}
+                          size={20}
+                          aria-hidden="true"
+                        />
                       </Button>
                     }
                   />
@@ -208,7 +212,7 @@ export default function Nav(): JSX.Element {
         </div>
 
         {/* Theme Toggle */}
-        <ModeToggle anchor={navRef} />
+        <ModeToggle />
       </div>
     </nav>
   );

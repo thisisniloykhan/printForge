@@ -35,7 +35,9 @@ export default function ModelsCategoriesNavbar(): JSX.Element {
         >
           <ul className="flex px-4 py-3 whitespace-nowrap md:flex-col md:p-0 md:space-x-0 md:space-y-3">
             <li className="px-4 py-2 text-sm uppercase font-semibold">
-              <NavLink href="/3d-models">All</NavLink>
+              <NavLink href="/3d-models" isActive={pathname === "/3d-models"}>
+                All
+              </NavLink>
             </li>
 
             {categories.map((item) => (
